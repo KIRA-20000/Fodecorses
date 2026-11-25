@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Submissions | Fodecorses</title>
+    <link rel="stylesheet" href="../styles/status-style.css">
+    <link rel="stylesheet" href="../styles/home-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="submission-page">
+    <header class="navbar">
+        <div class="logo"><i class="fa-solid fa-code"></i><span>FodeCorses</span></div>
+        <nav class="nav-links">
+            <a href="home.html"><i class="fa-solid fa-house"></i> Problemset</a>
+            <a href="submission.html" class="active"><i class="fa-solid fa-list-check"></i> My Submissions</a>
+            <a href="Standings.html"><i class="fa-solid fa-chart-bar"></i> Standings</a>
+            <a href="profile.html" data-profile-nav hidden><i class="fa-solid fa-user"></i> Profile</a>
+        </nav>
+        <div class="auth-buttons" data-auth-buttons>
+            <div data-guest-links><a href="login.html" class="btn-login">Login</a><a href="signup.html" class="btn-register">Register</a></div>
+            <div data-user-links hidden><a href="profile.html" class="btn-login">My Profile</a><button class="btn-register nav-logout" type="button" data-logout>Logout</button></div>
+        </div>
+    </header>
+    <main>
+        <section class="submission-section">
+            <h1><i class="fa-solid fa-list-check"></i> My Submissions</h1>
+            <p id="submissions-message" class="page-message" role="status" hidden></p>
+            <div class="table-scroll">
+                <table class="submission-table">
+                    <thead>
+                        <tr>
+                            <th>Submission ID</th>
+                            <th>User Handle</th>
+                            <th>Problem</th>
+                            <th>Verdict</th>
+                            <th>Time</th>
+                            <th>Memory</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="submissions-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer class="footer"><i class="fa-solid fa-code"></i><p>© 2026 Fodecorses. All rights reserved.</p></footer>
+    <script type="module" src="../scripts/navigation.js"></script>
+    <script type="module" src="../scripts/submissions.js"></script>
+</body>
+</html>

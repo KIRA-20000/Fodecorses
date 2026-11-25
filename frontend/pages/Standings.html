@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standings</title>
+    <link rel="stylesheet" href="../styles/home-style.css">
+    <link rel="stylesheet" href="../styles/Standings_style.css">
+      <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-code"></i>
+            <span>FodeCorses</span>
+        </div>
+        <nav class="nav-links">
+            <a href="home.html" class="active"><i class="fa-solid fa-house"></i> Problemset</a>
+            <a href="submission.html"><i class="fa-solid fa-trophy"></i> My Submissions</a>
+            <a href="Standings.html"><i class="fa-solid fa-chart-bar"></i> Standings</a>
+            <a href="profile.html" data-profile-nav hidden><i class="fa-solid fa-user"></i> Profile</a>
+        </nav>
+        <div class="auth-buttons" data-auth-buttons>
+            <div data-guest-links><a href="login.html" class="btn-login"><i class="fa-solid fa-user"></i> Login</a><a href="signup.html" class="btn-register"><i class="fa-solid fa-user-plus"></i> Register</a></div>
+            <div data-user-links hidden><a href="profile.html" class="btn-login">My Profile</a><button class="btn-register nav-logout" type="button" data-logout>Logout</button></div>
+        </div>
+    </header>
+    <div class="Standings">
+        <h2>Global Standings</h2>
+        <p class="standings-note">Global ranking based on accepted problems and submission history.</p>
+        <p id="standings-status" class="standings-status">Loading standings...</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Username</th>
+                    <th>Attempts</th>
+                    <th>Correct</th>
+                    <th>Wrong</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody id="standings-body"></tbody>
+
+        </table>
+    </div>
+
+
+    <script type="module" src="../scripts/navigation.js"></script>
+    <script type="module" src="../scripts/standings.js"></script>
+</body>
+
+</html>

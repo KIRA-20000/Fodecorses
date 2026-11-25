@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add / Edit Problem | Fodecorses</title>
+    <link rel="stylesheet" href="../styles/home-style.css">
+    <link rel="stylesheet" href="../styles/problem-pages-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo"><i class="fa-solid fa-code"></i><span>FodeCorses</span></div>
+        <nav class="nav-links">
+            <a href="home.html">Problemset</a>
+            <a href="submission.html">My Submissions</a>
+            <a href="Standings.html">Standings</a>
+            <a href="profile.html" data-profile-nav hidden>Profile</a>
+        </nav>
+        <div class="auth-buttons" data-auth-buttons>
+            <div data-guest-links><a href="login.html" class="btn-login">Login</a></div>
+            <div data-user-links hidden><a href="profile.html" class="btn-login">My Profile</a><button class="btn-register nav-logout" type="button" data-logout>Logout</button></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <header class="page-header">
+            <h1 id="form-title">Add New Problem</h1>
+            <p>Create a programming problem for Fodecorses.</p>
+        </header>
+        <p id="admin-message" class="page-message" role="status" hidden></p>
+        <form id="problem-form">
+            <section class="card">
+                <h2>01. Problem Details</h2>
+                <div class="form_group">
+                    <label for="title">Problem Title</label>
+                    <input type="text" id="title" name="title" placeholder="Enter problem title" required>
+                </div>
+                <div class="form_group">
+                    <label for="description">Problem Statement</label>
+                    <textarea id="description" name="description" rows="7" placeholder="Write the problem statement" required></textarea>
+                </div>
+                <div class="form_group">
+                    <label for="input-format">Input Format</label>
+                    <textarea id="input-format" name="inputFormat" rows="3" placeholder="Describe the input"></textarea>
+                </div>
+                <div class="form_group">
+                    <label for="output-format">Output Format</label>
+                    <textarea id="output-format" name="outputFormat" rows="3" placeholder="Describe the output"></textarea>
+                </div>
+                <div class="form_group">
+                    <label for="constraints">Constraints</label>
+                    <textarea id="constraints" name="constraints" rows="3" placeholder="Add problem constraints"></textarea>
+                </div>
+                <div class="grid-2">
+                    <div class="form_group">
+                        <label for="difficulty">Difficulty</label>
+                        <select id="difficulty" name="difficulty" required>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                    <div class="form_group">
+                        <label for="tags">Tags (hold Ctrl to select multiple)</label>
+                        <select id="tags" name="tags" multiple size="4"></select>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form_group">
+                        <label for="time-limit">Time Limit (ms)</label>
+                        <input type="number" id="time-limit" name="timeLimit" min="1" value="2000" required>
+                    </div>
+                    <div class="form_group">
+                        <label for="memory-limit">Memory Limit (MB)</label>
+                        <input type="number" id="memory-limit" name="memoryLimit" min="1" value="256" required>
+                    </div>
+                </div>
+            </section>
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">Save Problem</button>
+                <button type="reset" class="btn btn-secondary">Reset Form</button>
+                <a href="home.html" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </main>
+    <footer class="footer">© 2026 Fodecorses. All rights reserved.</footer>
+    <script type="module" src="../scripts/navigation.js"></script>
+    <script type="module" src="../scripts/admin.js"></script>
+</body>
+</html>

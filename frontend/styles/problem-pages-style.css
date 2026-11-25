@@ -1,0 +1,218 @@
+
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+ background-color:whitesmoke;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 100vh;
+   line-height: 1.6;
+}
+
+
+
+
+.container {
+  width: min(1000px, 90%);
+  margin: 45px auto;
+}
+
+.page-header {
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.card {
+  background: white;
+  border: 1px grey solid;
+  border-radius: 14px;
+  padding: 26px;
+  margin-bottom: 24px;
+}
+
+.card:hover {
+  border-color:grey;
+}
+
+.card h2 {
+  font-size: 19px;
+  margin-bottom: 22px;
+}
+
+.form_group {
+  margin-bottom: 20px;
+}
+
+.form_group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 13px 14px;
+  background: whitesmoke;
+  color: black;
+  border: 1px  grey;
+  border-radius: 8px;
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid rgb(0, 0, 0);
+}
+
+input[type="file"] {
+  cursor: pointer;
+  font-size: 14px;
+}
+
+input[type="file"]::file-selector-button {
+  background:rgba(170, 170, 170, 0.558);
+  color: lightblack;
+  border: none;
+  border-radius: 5px;
+  padding: 9px 12px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background:whitesmoke;
+}
+
+input[type="number"] {
+  appearance: textfield;
+}
+
+.note {
+  color: black;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+
+.grid-2,
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background:whitesmoke;
+  color: var(--color-primary);
+}
+
+.btn-primary:hover {
+  background: lightgrey;
+}
+
+.btn-secondary {
+  background:lightgrey;
+  border-color: black;
+}
+
+.btn-secondary:hover {
+  background: grey;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+
+.info-grid {
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.info-box {
+  background: white;
+  border: 1px solid grey;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.info-box p {
+  font-size: 14px;
+}
+
+.info-box strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 22px;
+}
+
+
+.problem-statement {
+  line-height: 1.9;
+}
+
+.problem-statement h3 {
+  margin: 18px 0 8px;
+}
+
+.problem-statement pre {
+  text-align: left;
+  direction: ltr;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: whitesmoke;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+
+.footer {
+  width: 100%;
+  min-height: 80px;
+  margin-top: 60px;
+  padding: 22px;
+  border-top: 1px solid grey;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+#problem-description, #input-format, #output-format, #constraints {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sample-case { margin-top: 18px; }
+.sample-case h3 { margin: 0 0 10px; }
+.sample-case strong { display: block; margin: 10px 0 5px; }
+.sample-case pre { white-space: pre-wrap; overflow-wrap: anywhere; }

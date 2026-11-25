@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem | Fodecorses</title>
+    <link rel="stylesheet" href="../styles/home-style.css">
+    <link rel="stylesheet" href="../styles/problem-pages-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo"><i class="fa-solid fa-code"></i><span>FodeCorses</span></div>
+        <nav class="nav-links">
+            <a href="home.html"><i class="fa-solid fa-house"></i> Problemset</a>
+            <a href="submission.html"><i class="fa-solid fa-list-check"></i> My Submissions</a>
+            <a href="Standings.html"><i class="fa-solid fa-chart-bar"></i> Standings</a>
+            <a href="profile.html" data-profile-nav hidden><i class="fa-solid fa-user"></i> Profile</a>
+        </nav>
+        <div class="auth-buttons" data-auth-buttons>
+            <div data-guest-links><a href="login.html" class="btn-login">Login</a><a href="signup.html" class="btn-register">Register</a></div>
+            <div data-user-links hidden><a href="profile.html" class="btn-login">My Profile</a><button class="btn-register nav-logout" type="button" data-logout>Logout</button></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <header class="page-header" style="text-align:center">
+            <p id="problem-id">Loading problem...</p>
+            <h1 id="problem-title">Problem</h1>
+            <p id="problem-tags" class="note"></p>
+        </header>
+        <p id="problem-message" class="page-message" role="status" hidden></p>
+        <section class="info-grid">
+            <div class="info-box"><p>Time Limit:</p><strong id="time-limit">—</strong></div>
+            <div class="info-box"><p>Memory Limit:</p><strong id="memory-limit">—</strong></div>
+        </section>
+        <section class="card">
+            <h2>Problem Statement</h2>
+            <div class="problem-statement">
+                <p id="problem-description">Loading statement...</p>
+                <h3>Input</h3><p id="input-format">—</p>
+                <h3>Output</h3><p id="output-format">—</p>
+                <h3>Constraints</h3><p id="constraints">—</p>
+                <h3>Sample Tests</h3>
+                <div id="sample-cases"></div>
+            </div>
+        </section>
+        <section class="card">
+            <h2>Submit Your Solution</h2>
+            <p class="note">Upload your solution as a C++ source file (.cpp).</p>
+            <form id="solution-form">
+                <div class="form_group" style="margin-top:20px">
+                    <label for="solution-file">Solution File</label>
+                    <input type="file" id="solution-file" name="solution" accept=".cpp,text/plain" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Solution</button>
+            </form>
+        </section>
+    </main>
+    <footer class="footer">© 2026 Fodecorses. All rights reserved.</footer>
+    <script type="module" src="../scripts/navigation.js"></script>
+    <script type="module" src="../scripts/problem.js"></script>
+</body>
+</html>

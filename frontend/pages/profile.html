@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Fodecorses</title>
+    <link rel="stylesheet" href="../styles/home-style.css">
+    <link rel="stylesheet" href="../styles/profile-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo"><i class="fa-solid fa-code"></i><span>FodeCorses</span></div>
+        <nav class="nav-links">
+            <a href="home.html"><i class="fa-solid fa-house"></i> Problemset</a>
+            <a href="submission.html"><i class="fa-solid fa-list-check"></i> My Submissions</a>
+            <a href="Standings.html"><i class="fa-solid fa-chart-bar"></i> Standings</a>
+            <a href="profile.html" class="active"><i class="fa-solid fa-user"></i> Profile</a>
+        </nav>
+        <div class="auth-buttons" data-auth-buttons>
+            <div data-guest-links><a href="login.html" class="btn-login">Login</a><a href="signup.html" class="btn-register">Register</a></div>
+            <div data-user-links hidden><a href="profile.html" class="btn-login">My Profile</a><button class="btn-register nav-logout" type="button" data-logout>Logout</button></div>
+        </div>
+    </header>
+
+    <main class="profile-container">
+        <p id="profile-message" class="page-message" role="status" hidden></p>
+
+        <section class="profile-hero">
+            <div class="profile-avatar" id="profile-avatar">F</div>
+            <div class="profile-heading">
+                <p class="profile-eyebrow">FODECORSES MEMBER</p>
+                <h1 id="profile-name">Loading profile...</h1>
+                <p class="profile-handle" id="profile-handle">@username</p>
+                <div class="profile-badges">
+                    <span class="profile-role"><i class="fa-solid fa-shield-halved"></i> <span id="profile-role">User</span></span>
+                    <span class="profile-joined"><i class="fa-regular fa-calendar"></i> Joined <span id="profile-joined">—</span></span>
+                </div>
+            </div>
+            <div class="profile-rating-block">
+                <span>Rating</span>
+                <strong id="profile-rating">0</strong>
+            </div>
+        </section>
+
+        <section class="profile-stats-grid">
+            <article class="profile-stat-card">
+                <div class="stat-icon solved-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <div><p>Solved Problems</p><strong id="solved-count">0</strong></div>
+            </article>
+            <article class="profile-stat-card">
+                <div class="stat-icon submissions-icon"><i class="fa-solid fa-paper-plane"></i></div>
+                <div><p>Total Submissions</p><strong id="submission-count">0</strong></div>
+            </article>
+            <article class="profile-stat-card">
+                <div class="stat-icon accepted-icon"><i class="fa-solid fa-check-double"></i></div>
+                <div><p>Accepted Submissions</p><strong id="accepted-count">0</strong></div>
+            </article>
+        </section>
+
+        <section class="profile-main-grid">
+            <article class="profile-panel difficulty-panel">
+                <div class="panel-heading">
+                    <div><p class="panel-eyebrow">PROGRESS</p><h2>Problems by Difficulty</h2></div>
+                    <i class="fa-solid fa-chart-column panel-heading-icon"></i>
+                </div>
+                <div class="difficulty-row">
+                    <div class="difficulty-label"><span>Easy</span><strong data-count="Easy">0</strong></div>
+                    <div class="difficulty-progress"><span class="difficulty-progress-fill easy" data-bar="Easy"></span></div>
+                </div>
+                <div class="difficulty-row">
+                    <div class="difficulty-label"><span>Medium</span><strong data-count="Medium">0</strong></div>
+                    <div class="difficulty-progress"><span class="difficulty-progress-fill medium" data-bar="Medium"></span></div>
+                </div>
+                <div class="difficulty-row">
+                    <div class="difficulty-label"><span>Hard</span><strong data-count="Hard">0</strong></div>
+                    <div class="difficulty-progress"><span class="difficulty-progress-fill hard" data-bar="Hard"></span></div>
+                </div>
+                <p class="profile-note">A problem counts as solved after at least one Accepted submission.</p>
+            </article>
+
+            <!-- <article class="profile-panel account-panel">
+                <div class="panel-heading">
+                    <div><p class="panel-eyebrow">ACCOUNT</p><h2>Account Information</h2></div>
+                    <i class="fa-solid fa-id-card panel-heading-icon"></i>
+                </div>
+                <div class="account-row"><span>Handle</span><strong id="account-handle">Loaded from profile</strong></div>
+                <div class="account-row"><span>Role</span><strong id="account-role">—</strong></div>
+                <div class="account-row"><span>Member since</span><strong id="account-joined">—</strong></div>
+                <div class="account-row"><span>User ID</span><strong class="account-id" id="profile-user-id">—</strong></div>
+            </article> -->
+        </section>
+
+        <section class="profile-panel recent-panel" id="recent-submissions-section">
+            <div class="panel-heading">
+                <div><p class="panel-eyebrow">ACTIVITY</p><h2>Recent Submissions</h2></div>
+                <a href="submission.html" class="profile-view-all">View all <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="profile-table-scroll">
+                <table class="profile-table">
+                    <thead><tr><th>Problem</th><th>Verdict</th><th>Time</th><th>Date</th></tr></thead>
+                    <tbody id="profile-submissions-body"><tr><td colspan="4">Loading submissions...</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer"><i class="fa-solid fa-code"></i><p>© 2026 Fodecorses. All rights reserved.</p></footer>
+    <script type="module" src="../scripts/navigation.js"></script>
+    <script type="module" src="../scripts/profile.js"></script>
+</body>
+</html>
