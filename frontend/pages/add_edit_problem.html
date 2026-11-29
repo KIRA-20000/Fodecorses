@@ -15,11 +15,26 @@
             <a href="home.html">Problemset</a>
             <a href="submission.html">My Submissions</a>
             <a href="Standings.html">Standings</a>
-            <a href="profile.html" data-profile-nav hidden>Profile</a>
         </nav>
         <div class="auth-buttons" data-auth-buttons>
             <div data-guest-links><a href="login.html" class="btn-login">Login</a></div>
-            <div data-user-links hidden><a href="profile.html" class="btn-login">My Profile</a><button class="btn-register nav-logout" type="button" data-logout>Logout</button></div>
+            <div class="nav-user-actions" data-user-links hidden>
+
+    <a href="profile.html"
+       class="btn-login"
+       data-profile-nav
+       hidden>
+        <i class="fa-solid fa-user"></i>
+        <span data-profile-handle>Profile</span>
+    </a>
+
+    <button class="btn-register nav-logout"
+            type="button"
+            data-logout>
+        Logout
+    </button>
+
+</div>
         </div>
     </header>
 
@@ -68,10 +83,29 @@
                         </select>
                     </div>
                     <div class="form_group">
-                        <label for="tags">Tags (hold Ctrl to select multiple)</label>
-                        <select id="tags" name="tags" multiple size="4"></select>
+                        <label for="tags">Problem Tags</label>
+                        <select id="tags" name="tags" multiple size="4" aria-describedby="tags-help"></select>
+                        <small id="tags-help">Hold Ctrl (Windows) or Cmd (Mac) to select more than one tag.</small>
+                        <div class="inline-create-tag">
+                            <input type="text" id="new-tag-name" placeholder="Create a new tag">
+                            <button type="button" id="create-tag-button" class="btn btn-secondary">Add Tag</button>
+                        </div>
+                        <small id="tag-message" class="form-note" role="status" aria-live="polite"></small>
                     </div>
                 </div>
+
+                <section class="sample-editor-section" aria-labelledby="sample-editor-title">
+                    <div class="section-heading-row">
+                        <div>
+                            <h2 id="sample-editor-title">02. Sample Test Cases</h2>
+                            <p class="note">Add the sample input and the expected output shown in the problem statement.</p>
+                        </div>
+                        <button type="button" id="add-sample-button" class="btn btn-secondary">+ Add Sample</button>
+                    </div>
+                    <div id="sample-editor-list" class="sample-editor-list"></div>
+                    <p class="note">These samples are visible to users. Private Judge test cases remain managed on the Java Judge Server.</p>
+                </section>
+
                 <div class="grid-2">
                     <div class="form_group">
                         <label for="time-limit">Time Limit (ms)</label>

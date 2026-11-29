@@ -216,3 +216,123 @@ input[type="number"] {
 .sample-case h3 { margin: 0 0 10px; }
 .sample-case strong { display: block; margin: 10px 0 5px; }
 .sample-case pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+
+/* Admin problem form: tags and sample test cases */
+.form_group select[multiple] {
+  display: block;
+  width: 100%;
+  min-height: 112px;
+  padding: 10px 12px;
+  border: 1px solid #d5d9e0;
+  border-radius: 8px;
+  background: #f7f8fa;
+  color: #263247;
+  font: inherit;
+}
+
+.form_group small,
+.form-note {
+  display: block;
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.inline-create-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.inline-create-tag input {
+  min-width: 0;
+  flex: 1;
+}
+
+.inline-create-tag .btn {
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  white-space: nowrap;
+}
+
+.sample-editor-section {
+  margin: 26px 0;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #d6d9df;
+  border-radius: 12px;
+}
+
+.section-heading-row,
+.sample-editor-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.section-heading-row {
+  margin-bottom: 18px;
+}
+
+.section-heading-row h2 {
+  margin-bottom: 4px;
+}
+
+.sample-editor-list {
+  display: grid;
+  gap: 16px;
+}
+
+.sample-editor-card {
+  padding: 18px;
+  background: #f8fafc;
+  border: 1px solid #e1e5eb;
+  border-radius: 10px;
+}
+
+.sample-editor-card-heading {
+  margin-bottom: 12px;
+}
+
+.sample-editor-title {
+  color: #1e293b;
+}
+
+.remove-sample-button {
+  padding: 6px 11px;
+  border: 1px solid #efb6b6;
+  border-radius: 7px;
+  background: #fff;
+  color: #b42318;
+  cursor: pointer;
+}
+
+.remove-sample-button:hover {
+  background: #fff1f0;
+}
+
+.sample-editor-fields .form_group {
+  margin-bottom: 0;
+}
+
+.sample-editor-fields textarea {
+  min-height: 120px;
+  font-family: Consolas, Monaco, monospace;
+  white-space: pre;
+  tab-size: 4;
+}
+
+@media (max-width: 700px) {
+  .inline-create-tag,
+  .section-heading-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .sample-editor-section {
+    padding: 16px;
+  }
+}
