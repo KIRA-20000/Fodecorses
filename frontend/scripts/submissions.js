@@ -20,9 +20,34 @@ function verdictClass(verdict = '') {
     if (value === 'RUNTIME_ERROR') return 'verdict-rte';
     return 'verdict-pending';
 }
+function verdictLabel(submission) {
+    const verdict = submission.verdict || 'PENDING';
 
-function verdictLabel(verdict = 'PENDING') {
-    return verdict.replaceAll('_', ' ').toLowerCase().replace(/\b\w/g, letter => letter.toUpperCase());
+    const labels = {
+        ACCEPTED: 'Accepted',
+        WRONG_ANSWER: 'Wrong Answer',
+        TIME_LIMIT_EXCEEDED: 'Time Limit Exceeded',
+        MEMORY_LIMIT_EXCEEDED: 'Memory Limit Exceeded',
+        COMPILATION_ERROR: 'Compilation Error',
+        RUNTIME_ERROR: 'Runtime Error',
+        JUDGE_ERROR: 'Judge Error',
+        PENDING: 'Pending',
+        RUNNING: 'Running'
+    };
+
+    const label = labels[verdict] || verdict;
+
+    // Show the failed test number when Judge returns it
+    if (
+        submission.judgeTest &&
+        verdict !== 'ACCEPTED' &&
+        verdict !== 'PENDING' &&
+        verdict !== 'RUNNING'
+    ) {
+        return `${label} on test ${submission.judgeTest}`;
+    }
+
+    return label;
 }
 
 async function loadSubmissions() {
@@ -50,7 +75,7 @@ async function loadSubmissions() {
                 `#${String(submission._id || '').slice(-8)}`,
                 currentUser?.username || 'Me',
                 submission.problemId?.title || 'Deleted problem',
-                verdictLabel(submission.verdict),
+                verdictLabel(submission),
                 `${submission.executionTime || 0} ms`,
                 `${submission.memoryUsed || 0} KB`,
                 formatDate(submission.createdAt)

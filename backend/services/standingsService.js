@@ -1,8 +1,6 @@
 import User from '../models/User.js';
 import Submission from '../models/Submission.js';
 
-// Verdicts that count as failed attempts.
-// PENDING/RUNNING are not counted as wrong.
 const WRONG_VERDICTS = [
     'WRONG_ANSWER',
     'TIME_LIMIT_EXCEEDED',
@@ -23,8 +21,17 @@ export async function getGlobalStandings() {
         },
         {
             $addFields: {
-                leaderboardUsername: {
-                    $ifNull: ['$username', '$handle']
+                username: {
+                    $cond: [
+                        {
+                            $and: [
+                                { $ne: ['$username', null] },
+                                { $ne: ['$username', ''] }
+                            ]
+                        },
+                        '$username',
+                        '$handle'
+                    ]
                 },
 
                 attempts: {
@@ -48,8 +55,8 @@ export async function getGlobalStandings() {
                                             }
                                         }
                                     },
-                                    as: 'acceptedSubmission',
-                                    in: '$$acceptedSubmission.problemId'
+                                    as: 'submission',
+                                    in: '$$submission.problemId'
                                 }
                             },
                             []
@@ -83,8 +90,9 @@ export async function getGlobalStandings() {
         {
             $match: {
                 attempts: { $gt: 0 },
-                leaderboardUsername: {
-                    $nin: [null, '']
+                username: {
+                    $type: 'string',
+                    $ne: ''
                 }
             }
         },
@@ -92,7 +100,7 @@ export async function getGlobalStandings() {
             $project: {
                 _id: 0,
                 userId: '$_id',
-                username: '$leaderboardUsername',
+                username: 1,
                 attempts: 1,
                 correct: 1,
                 wrong: 1,

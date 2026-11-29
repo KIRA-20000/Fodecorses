@@ -19,3 +19,8 @@ Open `pages/home.html`.
 The frontend API base URL is in `frontend/scripts/api.js` and defaults to `http://localhost:5000/api`.
 
 The Java Judge service is still separate. The backend placeholder records a submission as PENDING until the actual Java Judge endpoint contract is connected.
+
+
+## Java Judge integration
+
+See [JUDGE-INTEGRATION.md](./JUDGE-INTEGRATION.md) for the problem-key workflow, multipart API contract, verdict mapping, VM configuration, and security limitations.

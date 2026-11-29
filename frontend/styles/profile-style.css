@@ -130,10 +130,6 @@
 .profile-table td { color: #52586b; }
 .profile-table tr:last-child td { border-bottom: 0; }
 
-.difficulty-panel {
-    grid-column: 1 / -1;
-    width: 100%;
-}
 @media (max-width: 800px) {
     .profile-main-grid { grid-template-columns: 1fr; }
     .profile-stats-grid { grid-template-columns: 1fr; }
@@ -146,4 +142,10 @@
     .profile-rating-block { width: 100%; border-left: 0; border-top: 1px solid #edf0f3; padding: 14px 0 0; }
     .profile-rating-block strong { font-size: 1.6rem; }
     .profile-panel { padding: 20px; }
+}
+
+/* Let the difficulty progress panel use the full available row width. */
+.difficulty-panel {
+    grid-column: 1 / -1;
+    width: 100%;
 }

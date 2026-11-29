@@ -19,6 +19,10 @@ const submissionSchema = new mongoose.Schema({
     required: true
   },
   sourceCode: { type: String, required: true },
+  judgeSubmissionId: { type: String, default: null },
+  judgeVerdict: { type: String, default: null },
+  judgeTest: { type: String, default: null },
+  judgeError: { type: String, default: null },
   language: { type: String, default: 'cpp' },
   verdict: {
     type: String,
@@ -30,7 +34,8 @@ const submissionSchema = new mongoose.Schema({
       'TIME_LIMIT_EXCEEDED',
       'MEMORY_LIMIT_EXCEEDED',
       'COMPILATION_ERROR',
-      'RUNTIME_ERROR'
+      'RUNTIME_ERROR',
+      'JUDGE_ERROR'
     ],
     default: 'PENDING'
   },

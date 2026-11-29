@@ -29,6 +29,7 @@ if (form) {
     async function loadProblemForEdit() {
         const problem = await api.get(`/problems/${encodeURIComponent(problemId)}`);
         form.elements.title.value = problem.title || '';
+        form.elements.judgeProblemKey.value = problem.judgeProblemKey || '';
         form.elements.description.value = problem.description || '';
         form.elements.inputFormat.value = problem.inputFormat || '';
         form.elements.outputFormat.value = problem.outputFormat || '';
@@ -61,6 +62,7 @@ if (form) {
         event.preventDefault();
         const body = {
             title: form.elements.title.value.trim(),
+            judgeProblemKey: form.elements.judgeProblemKey.value.trim(),
             description: form.elements.description.value.trim(),
             inputFormat: form.elements.inputFormat.value.trim(),
             outputFormat: form.elements.outputFormat.value.trim(),

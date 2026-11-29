@@ -66,7 +66,29 @@ async function loadProblem() {
         showMessage(error.message, true);
     }
 }
+function verdictLabel(submission) {
+    const verdict = submission.verdict || 'PENDING';
 
+    const labels = {
+        ACCEPTED: 'Accepted',
+        WRONG_ANSWER: 'Wrong Answer',
+        TIME_LIMIT_EXCEEDED: 'Time Limit Exceeded',
+        MEMORY_LIMIT_EXCEEDED: 'Memory Limit Exceeded',
+        COMPILATION_ERROR: 'Compilation Error',
+        RUNTIME_ERROR: 'Runtime Error'
+    };
+
+    const label = labels[verdict] || verdict;
+
+    if (
+        submission.judgeTest &&
+        !['ACCEPTED', 'PENDING', 'RUNNING'].includes(verdict)
+    ) {
+        return `${label} on test ${submission.judgeTest}`;
+    }
+
+    return label;
+}
 form?.addEventListener('submit', async event => {
     event.preventDefault();
     const fileInput = document.getElementById('solution-file');
@@ -88,7 +110,13 @@ form?.addEventListener('submit', async event => {
         const sourceCode = await file.text();
         const result = await api.post('/submissions', { problemId, sourceCode }, { auth: true });
         const submission = result.submission || result;
-        showMessage(`Submission created successfully. ID: ${submission._id || '—'}. Current verdict: ${submission.verdict || 'PENDING'}.`);
+        const judgeNote = submission.judgeError ? ` Judge error: ${submission.judgeError}` : '';
+       const verdict = verdictLabel(submission);
+
+showMessage(
+    `Submission ID: ${submission._id || '—'} | ${verdict}${judgeNote}`,
+    Boolean(submission.judgeError)
+);
     } catch (error) {
         showMessage(error.message, true);
     } finally {
