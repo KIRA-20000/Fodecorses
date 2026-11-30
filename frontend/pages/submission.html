@@ -15,11 +15,27 @@
             <a href="home.html"><i class="fa-solid fa-house"></i> Problemset</a>
             <a href="submission.html" class="active"><i class="fa-solid fa-list-check"></i> My Submissions</a>
             <a href="Standings.html"><i class="fa-solid fa-chart-bar"></i> Standings</a>
-            <a href="profile.html" data-profile-nav hidden><i class="fa-solid fa-user"></i> Profile</a>
+     
         </nav>
         <div class="auth-buttons" data-auth-buttons>
             <div data-guest-links><a href="login.html" class="btn-login">Login</a><a href="signup.html" class="btn-register">Register</a></div>
-            <div data-user-links hidden><a href="profile.html" class="btn-login">My Profile</a><button class="btn-register nav-logout" type="button" data-logout>Logout</button></div>
+          <div class="nav-user-actions" data-user-links hidden>
+
+    <a href="profile.html"
+       class="btn-login"
+       data-profile-nav
+       hidden>
+        <i class="fa-solid fa-user"></i>
+        <span data-profile-handle>Profile</span>
+    </a>
+
+    <button class="btn-register nav-logout"
+            type="button"
+            data-logout>
+        Logout
+    </button>
+
+</div>
         </div>
     </header>
     <main>

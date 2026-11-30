@@ -109,7 +109,9 @@ form?.addEventListener('submit', async event => {
     try {
         const sourceCode = await file.text();
         const result = await api.post('/submissions', { problemId, sourceCode }, { auth: true });
+           window.location.href = './submission.html';
         const submission = result.submission || result;
+     
         const judgeNote = submission.judgeError ? ` Judge error: ${submission.judgeError}` : '';
        const verdict = verdictLabel(submission);
 

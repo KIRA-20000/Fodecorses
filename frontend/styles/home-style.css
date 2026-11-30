@@ -18,6 +18,19 @@ body {
 }
 
 /* Navbar */
+.nav-user-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-user-actions a {
+    text-decoration: none;
+}
+
+.nav-user-actions[hidden] {
+    display: none !important;
+}
 .navbar {
     display: flex;
     justify-content: space-between;
